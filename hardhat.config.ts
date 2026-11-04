@@ -3,7 +3,7 @@ import { configVariable, defineConfig ,task} from "hardhat/config";
 import { ArgumentType } from "hardhat/types/arguments";
 import hardhatVerify from "@nomicfoundation/hardhat-verify";
 
-const deployFundmeTask = task("deploy-fundme", "Deploy FundMe contract")
+const deployFundmeTask = task("deploy-fundme", "Deploy and verify FundMe contract")
   .setAction(() => import("./tasks/depoly-fundme.ts"))
   .build();
 
