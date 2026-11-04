@@ -1,8 +1,25 @@
 import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
-import { configVariable, defineConfig } from "hardhat/config";
+import { configVariable, defineConfig ,task} from "hardhat/config";
+import { ArgumentType } from "hardhat/types/arguments";
 import hardhatVerify from "@nomicfoundation/hardhat-verify";
+
+const deployFundmeTask = task("deploy-fundme", "Deploy FundMe contract")
+  .setAction(() => import("./tasks/depoly-fundme.ts"))
+  .build();
+
+  const interactFundmeTask = task("interact-fundme", "Interact with FundMe contract")
+  .addOption({
+    name: "address",
+    description: "FundMe contract address (optional, reads from file if omitted)",
+    type: ArgumentType.STRING,
+    defaultValue: "",
+  })
+  .setAction(() => import("./tasks/interact-fundme.ts"))
+  .build();
+
 export default defineConfig({
-  plugins: [hardhatToolboxViemPlugin,hardhatVerify],
+  tasks: [deployFundmeTask, interactFundmeTask],
+  plugins: [hardhatToolboxViemPlugin, hardhatVerify ],
   solidity: {
     profiles: {
       default: {

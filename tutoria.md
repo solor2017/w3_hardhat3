@@ -238,4 +238,20 @@ npx hardhat ignition deploy ignition/modules/FundMe.ts --network sepolia --verif
 
 ## 6.测试
 
+
+
+编写合约交互脚本
+
+1 准备好两个账户
+
+2 调用fund函数
+
+3 查看balance
+
+
+
+
+
+## 7.hardhat task
+
 Hardhat 的核心是一个任务运行器，可帮助您自动化开发工作流程。它内置了编译和测试等任务，您也可以添加自定义任务。
