@@ -3,6 +3,11 @@ import { configVariable, defineConfig ,task} from "hardhat/config";
 import { ArgumentType } from "hardhat/types/arguments";
 import hardhatVerify from "@nomicfoundation/hardhat-verify";
 
+import hardhatViem from "@nomicfoundation/hardhat-viem";
+import hardhatViemAssertions from "@nomicfoundation/hardhat-viem-assertions";
+import hardhatNodeTestRunner from "@nomicfoundation/hardhat-node-test-runner";
+import hardhatNetworkHelpers from "@nomicfoundation/hardhat-network-helpers";
+
 const deployFundmeTask = task("deploy-fundme", "Deploy and verify FundMe contract")
   .setAction(() => import("./tasks/depoly-fundme.ts"))
   .build();
@@ -19,7 +24,10 @@ const deployFundmeTask = task("deploy-fundme", "Deploy and verify FundMe contrac
 
 export default defineConfig({
   tasks: [deployFundmeTask, interactFundmeTask],
-  plugins: [hardhatToolboxViemPlugin, hardhatVerify ],
+  plugins: [hardhatToolboxViemPlugin, hardhatVerify ,hardhatViem,
+    hardhatViemAssertions,
+    hardhatNodeTestRunner,
+    hardhatNetworkHelpers],
   solidity: {
     profiles: {
       default: {
